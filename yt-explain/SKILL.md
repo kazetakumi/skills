@@ -56,6 +56,7 @@ Write in ASD-STE100 (Simplified Technical English), the same subset as Rule 4 in
 - The sticky left nav appears only when the page has headers. Otherwise remove the nav and use one centred column.
 - Reference section: title, channel, video link, date fetched (`date +%F`).
 - The transcript is never included in the page.
+- HTML-escape every value from the video before you put it in the page: title, channel, URL, and text. Escape `&`, `<`, `>`, `"`, and `'`. Python: `html.escape(value, quote=True)`. Write formatting tags yourself. Never copy tags from the video.
 
 ## Example points
 

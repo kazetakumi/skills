@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  :root { --bg:#fbfaf8; --fg:#1d1d1f; --muted:#6b6b70; --line:#e6e3dd; --accent:#b4441c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+    font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .wrap { display:flex; gap:56px; max-width:1020px; margin:0 auto; padding:56px 24px; }
+  /* No headers? Delete the <nav> block. The page then shows one centred column. */
+  nav { position:sticky; top:56px; align-self:flex-start; width:200px; flex:none; font-size:14px; }
+  nav p { margin:0 0 10px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:12px; }
+  nav a { display:block; padding:4px 0; color:var(--fg); text-decoration:none; }
+  nav a:hover { color:var(--accent); }
+  main { max-width:70ch; margin:0 auto; flex:1; min-width:0; }
+  h1 { font-size:30px; line-height:1.25; margin:0 0 12px; }
+  h2 { font-size:21px; margin:40px 0 8px; padding-top:8px; border-top:1px solid var(--line); }
+  .about { color:var(--muted); margin:0 0 28px; }
+  ol { padding-left:1.3em; }
+  li { margin:0 0 14px; }
+  li::marker { color:var(--accent); font-weight:600; }
+  .remember { margin:32px 0; padding:14px 18px; border-left:3px solid var(--accent); background:#f4f1ec; }
+  .ref { font-size:15px; color:var(--muted); }
+  .ref dt { float:left; clear:left; width:90px; font-weight:600; color:var(--fg); }
+  .ref dd { margin:0 0 6px 100px; }
+  a { color:var(--accent); }
+  @media (max-width:760px) { nav { display:none; } .wrap { padding:32px 20px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <p>Contents</p>
+    <a href="#ideas">Key ideas</a>
+    <!-- one link per header -->
+    <a href="#reference">Reference</a>
+  </nav>
+  <main>
+    <h1>{{TITLE}}</h1>
+    <p class="about"><strong>About:</strong> {{ONE_LINE}}</p>
+
+    <h2 id="ideas">Key ideas</h2>
+    <ol>
+      <li>{{POINT}}</li>
+    </ol>
+
+    <p class="remember"><strong>If you remember one thing:</strong> {{ONE_THING}}</p>
+
+    <h2 id="reference">Reference</h2>
+    <dl class="ref">
+      <dt>Video</dt><dd>{{TITLE}}</dd>
+      <dt>Channel</dt><dd>{{CHANNEL}}</dd>
+      <dt>Link</dt><dd><a href="{{URL}}">{{URL}}</a></dd>
+      <dt>Fetched</dt><dd>{{DATE}}</dd>
+    </dl>
+  </main>
+</div>
+</body>
+</html>

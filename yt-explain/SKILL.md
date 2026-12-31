@@ -1,11 +1,11 @@
 ---
 name: yt-explain
-description: Fetch a YouTube video's transcript and explain its key ideas as few points in Simplified Technical English (ASD-STE100), then save them as an HTML note. Use when the user pastes a YouTube URL and asks to explain, summarize, teach, or break down the video in simple terms (e.g. "teach me this like I'm dumb", "key ideas of this video").
+description: Fetch a YouTube video's transcript and explain its key ideas as few points in Simplified Technical English (ASD-STE100), then offer to save them as an HTML note. Use when the user pastes a YouTube URL and asks to explain, summarize, teach, or break down the video in simple terms (e.g. "teach me this like I'm dumb", "key ideas of this video").
 ---
 
 # yt-explain
 
-Turn a YouTube video into a few key ideas in Simplified Technical English. Show them in chat and save them as HTML.
+Turn a YouTube video into a few key ideas in Simplified Technical English. Show them in chat. Save them as HTML only if the user says yes.
 
 ## Steps
 
@@ -13,7 +13,7 @@ Turn a YouTube video into a few key ideas in Simplified Technical English. Show 
 2. Fetch the transcript with the `yttdl` skill into the scratchpad. Never save it in the project.
 
 ```bash
-uv run --project /Users/dreaminds/.claude/skills/yttdl yttdl "<url>" -o "<scratchpad>/transcripts" --translate en
+uv run --project ~/.claude/skills/yttdl yttdl "<url>" -o "<scratchpad>/transcripts" --translate en
 ```
 
 3. Get the title and channel:
@@ -24,7 +24,10 @@ yt-dlp --no-warnings --skip-download --print "%(title)s" --print "%(channel)s" "
 
 4. Read `<scratchpad>/transcripts/<id>.txt` in full. Find the ideas that matter. Drop intros, ads, and small talk.
 5. Write the points (rules below).
-6. Save the HTML (rules below). Show the same points in chat, then the file path.
+6. Show the points in chat. Then ask: "Do you need me to write the HTML?" Stop and wait for the answer.
+7. If the user says yes, save the same points as HTML (rules below) and show the file path. Otherwise, write no file.
+
+If the user already asked for the HTML in the request, do not ask. Write it after the points.
 
 If a fetch fails, report the error. Never guess the content from the title.
 
@@ -48,7 +51,7 @@ Write in ASD-STE100 (Simplified Technical English), the same subset as Rule 4 in
 - End with: "If you remember one thing: ...".
 - No preamble. No recap. No praise for the video.
 
-## HTML file
+## HTML file (only after a yes)
 
 - Folder: `yt-notes/` in the working directory. Create it if missing.
 - File name: slugged video title only, e.g. `how-i-make-25-lakh-month-through-ai-agents.html`. Lowercase, ASCII, hyphens, no trailing hyphen. If the file exists, overwrite it.
